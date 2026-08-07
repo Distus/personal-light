@@ -1,0 +1,78 @@
+/* ── Token HUD Button ──────────────────────────────────────────────────────── */
+
+.personal-light-btn {
+  border: 2px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.personal-light-btn:hover {
+  border-color: #ffcc66;
+  box-shadow: 0 0 6px #ffcc66;
+}
+
+.personal-light-btn.active {
+  border-color: #ff9329;
+  box-shadow: 0 0 10px #ff9329, 0 0 20px #ff932966;
+  background: rgba(255, 147, 41, 0.2);
+}
+
+.personal-light-btn.active i {
+  color: #ffcc66;
+}
+
+/* ── Config Dialog ────────────────────────────────────────────────────────── */
+
+.personal-light-config .form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.personal-light-config .form-group label {
+  flex: 0 0 140px;
+  font-weight: bold;
+  font-size: 0.85em;
+}
+
+.personal-light-config .form-group input,
+.personal-light-config .form-group select {
+  flex: 1;
+}
+
+.personal-light-config .form-group .units {
+  font-size: 0.75em;
+  color: #888;
+}
+
+.personal-light-config .range-value {
+  flex: 0 0 30px;
+  text-align: right;
+  font-size: 0.8em;
+  color: #aaa;
+}
+
+.personal-light-config fieldset {
+  border: 1px solid #666;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.personal-light-config fieldset legend {
+  font-weight: bold;
+  padding: 0 6px;
+  color: #ccc;
+}
+
+.personal-light-config .form-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+.personal-light-config .hint {
+  font-size: 0.75em;
+  color: #888;
+  margin: 0;
+}
