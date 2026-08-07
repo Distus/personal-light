@@ -2,7 +2,16 @@
 
 All notable changes to Personal Light will be documented here.
 
-## [1.0.0] - 2025-08-07
+## [1.1.0] - 2026-08-07
+### Added
+- Ported `PersonalLightConfig` from `FormApplication` to `ApplicationV2` for full v14 compatibility
+- Replaced deprecated `colorPicker` Handlebars helper with native `<color-picker>` element
+- Extinguish on incapacitated: light automatically turns off when a token drops to 0 HP
+- Stealth auto-dim: light automatically switches to Hooded Lantern (Closed) when the Hidden/Invisible condition is applied, and restores the previous preset when removed
+- Per-actor default preset: players can save their preferred preset to the actor so it persists if the token is replaced
+- Minimum Foundry version raised to v12; verified on v14
+
+## [1.0.0] - 2026-08-07
 ### Added
 - Token HUD button to toggle personal light on/off (left-click)
 - Right-click HUD button to open light configuration dialog

@@ -1,5 +1,4 @@
 {{!-- Personal Light Configuration Dialog --}}
-<form class="personal-light-config">
 
   <div class="form-group">
     <label>Light Source Preset</label>
@@ -11,19 +10,20 @@
     <p class="hint">Choose a preset or select "Custom" to configure manually.</p>
   </div>
 
+  <div class="form-group">
+    <label>Save as Default</label>
+    <input type="checkbox" name="saveAsDefault"/>
+    <p class="hint">Save this preset as the default for this character (persists if token is replaced).</p>
+  </div>
+
   <fieldset class="bullseye-section" style="display:none; margin-top:8px;">
     <legend>Bullseye Direction</legend>
     <div class="form-group">
       <label>Cone Faces</label>
-      <select name="bullseye.direction" id="bullseye-direction">
-        <option value="0">↑ North</option>
-        <option value="45">↗ Northeast</option>
-        <option value="90">→ East</option>
-        <option value="135">↘ Southeast</option>
-        <option value="180">↓ South</option>
-        <option value="225">↙ Southwest</option>
-        <option value="270">← West</option>
-        <option value="315">↖ Northwest</option>
+      <select name="bullseye.direction">
+        {{#each bullseyeDirs}}
+          <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
       </select>
     </div>
     <p class="hint">The cone will rotate with the token from this starting direction.</p>
@@ -44,13 +44,12 @@
 
     <div class="form-group">
       <label>Color</label>
-      <input type="color" name="custom.color" value="{{custom.color}}"/>
+      <color-picker name="custom.color" value="{{custom.color}}"></color-picker>
     </div>
 
     <div class="form-group">
       <label>Luminosity</label>
-      <input type="range" name="custom.alpha" min="0" max="1" step="0.05"
-             value="{{custom.alpha}}"/>
+      <input type="range" name="custom.alpha" min="0" max="1" step="0.05" value="{{custom.alpha}}"/>
       <span class="range-value">{{custom.alpha}}</span>
     </div>
 
@@ -65,15 +64,13 @@
 
     <div class="form-group">
       <label>Anim. Speed</label>
-      <input type="range" name="custom.animation.speed" min="1" max="10" step="1"
-             value="{{custom.animation.speed}}"/>
+      <input type="range" name="custom.animation.speed" min="1" max="10" step="1" value="{{custom.animation.speed}}"/>
       <span class="range-value">{{custom.animation.speed}}</span>
     </div>
 
     <div class="form-group">
       <label>Anim. Intensity</label>
-      <input type="range" name="custom.animation.intensity" min="1" max="10" step="1"
-             value="{{custom.animation.intensity}}"/>
+      <input type="range" name="custom.animation.intensity" min="1" max="10" step="1" value="{{custom.animation.intensity}}"/>
       <span class="range-value">{{custom.animation.intensity}}</span>
     </div>
   </fieldset>
@@ -81,5 +78,3 @@
   <div class="form-footer">
     <button type="submit"><i class="fas fa-save"></i> Save</button>
   </div>
-
-</form>
