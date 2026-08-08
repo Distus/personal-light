@@ -5,7 +5,6 @@
  */
 
 const MODULE_ID = "personal-light";
-const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 // ─── Light Source Presets ────────────────────────────────────────────────────
 const PRESETS = {
@@ -190,7 +189,7 @@ Hooks.on("renderTokenHUD", (hud, htmlOrElement, data) => {
 
   btn.on("contextmenu", (ev) => {
     ev.preventDefault(); ev.stopPropagation();
-    new PersonalLightConfig(token).render(true);
+    new PersonalLightConfig(token).render({ force: true });
   });
 
   const leftCol = html.find(".col.left");
@@ -251,6 +250,8 @@ Hooks.on("updateActor", async (actor, changes) => {
 });
 
 // ─── Configuration Dialog (ApplicationV2) ────────────────────────────────────
+
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 class PersonalLightConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(token, options = {}) {
@@ -335,8 +336,8 @@ class PersonalLightConfig extends HandlebarsApplicationMixin(ApplicationV2) {
     html.find('[name="preset"]').on("change", toggleSections);
     toggleSections();
 
-    html.find("input[type=range]").on("input", function () {
-      $(this).next(".range-value").text($(this).val());
+    html.find(".range-row input[type=range]").on("input", function () {
+      $(this).siblings(".range-value").text($(this).val());
     });
   }
 }

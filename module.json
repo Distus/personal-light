@@ -2,7 +2,7 @@
   "id": "personal-light",
   "title": "Personal Light",
   "description": "Personal Light lets players toggle a personal light source directly from the token HUD. Choose from Torch, Candle, Hooded Lantern (open or closed), Light Spell, Dancing Lights, or a fully custom configuration. The Bullseye Lantern casts a directional 53° cone that rotates with your token.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "compatibility": {
     "minimum": "12",
     "verified": "14"
@@ -13,8 +13,12 @@
       "discord": ""
     }
   ],
-  "esmodules": ["scripts/personal-light.js"],
-  "styles": ["styles/personal-light.css"],
+  "esmodules": [
+    "scripts/personal-light.js"
+  ],
+  "styles": [
+    "styles/personal-light.css"
+  ],
   "languages": [],
   "url": "https://github.com/Distus/personal-light",
   "manifest": "https://github.com/Distus/personal-light/releases/latest/download/module.json",

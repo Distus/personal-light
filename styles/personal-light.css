@@ -20,24 +20,36 @@
   color: #ffcc66;
 }
 
-/* ── Config Dialog ────────────────────────────────────────────────────────── */
+/* ── Config Dialog (ApplicationV2) ────────────────────────────────────────── */
+
+.personal-light-config {
+  padding: 8px;
+}
 
 .personal-light-config .form-group {
-  display: flex;
+  display: grid;
+  grid-template-columns: 140px 1fr;
   align-items: center;
-  margin-bottom: 6px;
   gap: 8px;
+  margin-bottom: 8px;
 }
 
 .personal-light-config .form-group label {
-  flex: 0 0 140px;
   font-weight: bold;
   font-size: 0.85em;
 }
 
-.personal-light-config .form-group input,
-.personal-light-config .form-group select {
-  flex: 1;
+.personal-light-config .form-group select,
+.personal-light-config .form-group input[type="number"],
+.personal-light-config .form-group input[type="range"],
+.personal-light-config .form-group color-picker {
+  width: 100%;
+  min-width: 0;
+}
+
+.personal-light-config .form-group input[type="checkbox"] {
+  width: auto;
+  justify-self: start;
 }
 
 .personal-light-config .form-group .units {
@@ -45,8 +57,25 @@
   color: #888;
 }
 
+.personal-light-config .hint {
+  grid-column: 1 / -1;
+  font-size: 0.75em;
+  color: #888;
+  margin: 0 0 4px 0;
+}
+
+.personal-light-config .range-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.personal-light-config .range-row input[type="range"] {
+  flex: 1;
+}
+
 .personal-light-config .range-value {
-  flex: 0 0 30px;
+  min-width: 30px;
   text-align: right;
   font-size: 0.8em;
   color: #aaa;
@@ -56,7 +85,7 @@
   border: 1px solid #666;
   border-radius: 4px;
   padding: 8px 12px;
-  margin-bottom: 8px;
+  margin: 8px 0;
 }
 
 .personal-light-config fieldset legend {
@@ -69,10 +98,4 @@
   display: flex;
   justify-content: flex-end;
   padding-top: 8px;
-}
-
-.personal-light-config .hint {
-  font-size: 0.75em;
-  color: #888;
-  margin: 0;
 }
